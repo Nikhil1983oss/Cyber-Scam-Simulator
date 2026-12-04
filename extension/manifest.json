@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Cyber Shield — Live Screen & Scam Guard",
+  "version": "1.0.0",
+  "description": "Reads current page URL and visible screen text locally to warn against phishing, UPI/OTP traps, and suggest safe replies.",
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cyber Shield Screen Guard"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

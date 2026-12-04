@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cyber Shield</string>
+    <string name="accessibility_service_label">Cyber Shield Live Screen Guard</string>
+    <string name="accessibility_service_description">Scans visible screen messages, links, and ads locally on your phone (ignoring password fields) and alerts you with sound if a fraud or scam is detected.</string>
+</resources>

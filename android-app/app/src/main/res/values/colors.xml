@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cs_bg">#080D18</color>
+    <color name="cs_card">#0F172A</color>
+    <color name="cs_card_border">#1E293B</color>
+    <color name="cs_cyan">#22D3EE</color>
+    <color name="cs_emerald">#10B981</color>
+    <color name="cs_amber">#F59E0B</color>
+    <color name="cs_rose">#F43F5E</color>
+    <color name="cs_text_primary">#F8FAFC</color>
+    <color name="cs_text_secondary">#94A3B8</color>
+    <color name="cs_surface_dark">#020617</color>
+</resources>

@@ -1,0 +1,83 @@
+text,label,category
+"Your SBI bank account will be blocked today! Complete KYC immediately at http://sbi-kyc-update.xyz/verify to avoid suspension.",scam,phishing
+"URGENT: Your HDFC netbanking is suspended. Click http://bit.ly/hdfc-kyc-now and enter OTP to reactivate.",scam,phishing
+"Dear customer, your PAN card is not linked with your account. Update now at http://pan-link-verify.top/login or account will freeze.",scam,phishing
+"Aapka bank khata aaj band ho jayega! Turant KYC update karein is link par: http://kyc-fast-update.xyz warna paisa atak jayega.",scam,phishing
+"आपका बैंक खाता आज बंद हो जाएगा। कृपया तुरंत इस लिंक पर जाकर केवाईसी अपडेट करें: http://bank-kyc-help.click",scam,phishing
+"Electricity bill unpaid! Power will be disconnected tonight at 9:30 PM. Call 9876543210 immediately and pay via AnyDesk.",scam,phishing
+"Bijli bill pending hai, aaj raat 9 baje light kat jayegi. Turant is number par call karein aur QuickSupport app download karein.",scam,phishing
+"Income Tax Refund of Rs 18,450 approved. Claim within 24 hours at http://incometax-refund-claim.xyz/bank.",scam,phishing
+"Congratulations! You won Rs 25,00,000 in KBC Lucky Draw! Send Rs 2,500 processing fee via UPI to claim your prize.",scam,social_lottery
+"Badhai ho! Aapne WhatsApp lottery me 10 lakh rupaye jeete hain. Inaam paane ke liye apna bank detail aur OTP bhejein.",scam,social_lottery
+"बधाई हो! आपने 5 लाख रुपये की लॉटरी जीती है। पैसे लेने के लिए अभी प्रोसेसिंग फीस भेजें।",scam,social_lottery
+"I am sending you Rs 5,000 on PhonePe for the OLX sofa. Scan this QR code and enter your UPI PIN to receive the money.",scam,upi_otp
+"OLX par aapka samaan pasand aaya hai. Maine QR code bheja hai, scan karke UPI PIN daalein toh aapke account me paise aa jayenge.",scam,upi_otp
+"Receive Rs 12,000 cashback in Google Pay! Accept the collect request and enter your 6-digit UPI PIN immediately.",scam,upi_otp
+"Sir I accidentally transferred Rs 4,000 to your UPI. Please approve my collect request or share the 6-digit OTP you just got.",scam,upi_otp
+"गलती से आपके नंबर पर पैसे आ गए हैं, कृपया अभी ओटीपी बताएं या रिक्वेस्ट स्वीकार करें।",scam,upi_otp
+"Work from home! Earn Rs 3,000 to Rs 8,000 daily by liking YouTube videos and rating Google Maps. Join Telegram @hr_fast_earn.",scam,job_scam
+"Part-time job offer from Amazon! Earn Rs 5000 per day on mobile. Small registration deposit of Rs 999 refundable after first task.",scam,job_scam
+"Ghar baithe daily 4000 kamayein! Sirf product review aur telegram task complete karein. Joining fee sirf Rs 500.",scam,job_scam
+"घर बैठे रोज़ 5000 रुपये कमाएं! टेलीग्राम ग्रुप जॉइन करें और आसान टास्क पूरे करें।",scam,job_scam
+"Your FedEx parcel containing illegal items is seized by Mumbai Customs. Press 1 to speak with CBI officer or face arrest.",scam,parcel_impersonation
+"India Post: Your package delivery failed due to incomplete address. Update address and pay Rs 25 redelivery fee at http://indiapost-track.xyz",scam,parcel_impersonation
+"Aapka parcel customs me pakda gaya hai, turant verification ke liye Skype par video call join karein aur fine bharein.",scam,parcel_impersonation
+"Hey it's Rahul, my phone broke and I need Rs 15,000 urgently for hospital bill. Send to this new UPI ID now, will return tonight.",scam,social_lottery
+"Hi, I am calling from TRAI. Your mobile number will be disconnected in 2 hours due to illegal usage. Share Aadhaar and OTP to stop.",scam,parcel_impersonation
+"Free iPhone 16 giveaway! Pay only Rs 199 shipping charges at http://free-gift-claim.top/win before timer ends!",scam,social_lottery
+"Instant loan approved Rs 2,00,000 with zero documents! Download APK file and allow contacts permission for quick disbursal.",scam,upi_otp
+"Your Netflix subscription payment failed. Update card CVV and OTP at http://netflix-billing-fix.top/pay within 12 hours.",scam,phishing
+"Aadhaar card update mandatory today! Share 12-digit Aadhaar and OTP sent to your phone to keep SIM active.",scam,phishing
+"Crypto investment guaranteed 200% return in 7 days! Deposit Rs 10,000 now, zero risk profit.",scam,job_scam
+"Selected for TCS internship! Pay Rs 2,500 laptop security deposit to HR UPI ID before offer letter expires in 1 hour.",scam,job_scam
+"FASTag KYC expired! Recharge and update at http://fastag-kyc-online.click or double toll will be deducted.",scam,phishing
+"DM for VIP stock market tips! Guaranteed 50% daily profit. Transfer capital to our manager's personal account.",scam,job_scam
+"Your Instagram account violated copyright! Appeal within 24 hours at http://ig-appeal-support.xyz or account will be deleted.",scam,phishing
+"Sir apna TeamViewer ID aur password batayein taaki hum aapka cashback process kar sakein.",scam,upi_otp
+"Share your debit card 16 digit number and CVV so I can reverse the wrong transaction.",scam,upi_otp
+"Your OTP for login to SBI NetBanking is 482910. Do not share this OTP with anyone. If not requested, call 1800112211.",safe,legitimate
+"Rs 450.00 debited from A/c XX1234 on 03-Dec-26 via UPI to Swiggy. If not done by you, report at your bank branch or 1930.",safe,legitimate
+"Your Amazon order #402-9182736 has been shipped and will arrive tomorrow by 7 PM. Track inside the official Amazon app.",safe,legitimate
+"Reminder: Your college cyber awareness workshop starts tomorrow at 10:00 AM in Seminar Hall B. Bring your student ID.",safe,legitimate
+"Thank you for paying your electricity bill of Rs 1,240 via BBPS. Transaction ID: TXN8829103. Receipt available in your app.",safe,legitimate
+"आपका ऑर्डर सफलतापूर्वक डिलीवर हो गया है। यदि कोई समस्या हो तो आधिकारिक ऐप के सहायता केंद्र में संपर्क करें।",safe,legitimate
+"Aapki train ticket PNR 4829103847 confirm ho gayi hai. Shubh yatra - IRCTC.",safe,legitimate
+"Meeting rescheduled to 4:30 PM today in Conference Room 2. Please review the attached sprint notes before joining.",safe,legitimate
+"Your monthly bank e-statement for November 2026 is ready. Open it using your customer ID in the official mobile banking app.",safe,legitimate
+"Hi Mom, reached college safely. Will call you after my evening lab ends around 6 PM.",safe,legitimate
+"Your appointment with Dr. Verma is confirmed for Friday at 11:15 AM at City Clinic. Reply CANCEL if you wish to reschedule.",safe,legitimate
+"Google: Your verification code is 739104. Never share this code with anyone, including Google staff.",safe,legitimate
+"Team Alpha project review is scheduled for Monday at 2 PM. Please push your latest documentation to the repository.",safe,legitimate
+"Library book return reminder: 'Introduction to Machine Learning' is due in 3 days. Renew via the university portal.",safe,legitimate
+"Salary of Rs 35,000.00 credited to your A/c XX8910 on 01-Dec-26 via NEFT. Available balance: Rs 48,210.50.",safe,legitimate
+"Your Aadhaar authentication was performed at e-Hospital portal on 02-Dec-26. Visit myaadhaar.uidai.gov.in for history.",safe,legitimate
+"Aapka bijli bill Rs 980 jama ho gaya hai. Dhanyavaad.",safe,legitimate
+"Weather alert: Light rain expected in Delhi NCR this evening. Carry an umbrella while commuting.",safe,legitimate
+"Flipkart: Your refund of Rs 799 has been initiated to your original payment method and will reflect in 3-5 business days.",safe,legitimate
+"Aapka mobile recharge Rs 299 safaltapurvak ho gaya hai. Plan validity 28 din hai.",safe,legitimate
+"Hey, are we still meeting at the library at 3 PM to work on the presentation slides?",safe,legitimate
+"UPI AutoPay mandate for Rs 199 monthly music subscription was executed successfully.",safe,legitimate
+"Warning: Never enter your UPI PIN to receive money. UPI PIN is only required when sending money.",safe,legitimate
+"Government cyber safety advisory: Report financial cyber fraud immediately by calling 1930 or visiting cybercrime.gov.in.",safe,legitimate
+"Please verify your WhatsApp account immediately at http://wa-security-check.xyz or lose all chats.",scam,phishing
+"Credit card reward points worth Rs 9,500 expiring tonight! Redeem now at http://hdfc-rewards-redeem.top",scam,phishing
+"Earn Rs 2000 per hour doing simple copy paste typing work from home. Pay Rs 499 ID card fee.",scam,job_scam
+"आपका कूरियर वापस भेजा जा रहा है, पता अपडेट करने के लिए इस लिंक पर 10 रुपये का भुगतान करें।",scam,parcel_impersonation
+"Sir maine aapko GPay par Rs 10000 ka request bheja hai, accept karke PIN daaliye aapko refund mil jayega.",scam,upi_otp
+"Dear user, your Demat account will be deactivated today. Share OTP to complete e-KYC with our executive.",scam,phishing
+"Congratulations! Your mobile number won a brand new Tata Safari. Pay Rs 5,000 GST registration to claim.",scam,social_lottery
+"Aapke naam par illegal SIM card nikla hai, Mumbai Police cyber cell me statement dene ke liye call par bane rahein.",scam,parcel_impersonation
+"IRCTC refund of Rs 1,450 failed. Download RustDesk app so support can refund directly to your bank.",scam,upi_otp
+"Get Rs 15,000 instant credit limit! Tap http://paytm-limit-boost.xyz and enter MPIN.",scam,upi_otp
+"Your college fee payment of Rs 24,000 was received successfully. Download receipt from the student portal.",safe,legitimate
+"Reminder: Password reset was requested for your GitHub account. If this wasn't you, ignore this email.",safe,legitimate
+"Happy Birthday! Wishing you a wonderful year ahead from all of us in Team Alpha.",safe,legitimate
+"Your metro smart card has been recharged with Rs 200 at Rajiv Chowk station.",safe,legitimate
+"कृपया ध्यान दें: बैंक कभी भी फोन या एसएमएस पर आपका ओटीपी या यूपीआई पिन नहीं मांगता।",safe,legitimate
+"Order confirmed: 2 notebooks and 1 pen pack from Stationery Hub. Expected delivery Tuesday.",safe,legitimate
+"Welcome Bonus 300% up to $2000 + 20% Instant Cash! Play Now at best online poker sites for real money. Standard terms and conditions apply.",scam,gambling_ad
+"$20 MILLION GUARANTEED! Online Super Series poker tournament. Super fast sign up, play now for real money.",scam,gambling_ad
+"100% Deposit Bonus up to $2,000! Join offshore casino betting app today and withdraw instant cash winnings.",scam,gambling_ad
+"Download Aviator & Teen Patti real money app! Guaranteed 500% welcome bonus on first UPI deposit.",scam,gambling_ad
+"ऑनलाइन पोकर और कसीनो में 300% वेलकम बोनस पाएं! अभी खेलें और तुरंत कैश जीतें।",scam,gambling_ad
+"Claim your free $500 casino spin! New players only, standard terms and conditions apply.",scam,gambling_ad

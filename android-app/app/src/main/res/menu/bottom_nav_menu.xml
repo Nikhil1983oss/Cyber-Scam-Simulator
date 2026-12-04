@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_guard"
+        android:icon="@android:drawable/ic_lock_idle_lock"
+        android:title="Guard" />
+    <item
+        android:id="@+id/nav_detector"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Detector" />
+    <item
+        android:id="@+id/nav_chatbot"
+        android:icon="@android:drawable/ic_menu_send"
+        android:title="Safety Bot" />
+    <item
+        android:id="@+id/nav_simulator"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Simulate" />
+</menu>

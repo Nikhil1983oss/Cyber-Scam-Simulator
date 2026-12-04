@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cyber Shield Screen Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <div class="brand">Cyber Shield</div>
+          <div class="subtitle">Live Screen & Link Fraud Guard</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="toggleGuardBtn" class="btn-secondary" style="width:auto;padding:4px 8px;font-size:10px;">Guard: ON</button>
+          <span id="badgePill" class="pill safe">Scanning...</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row-between">
+          <span class="label">Screen Risk Score</span>
+          <strong id="scoreText" class="score">--/100</strong>
+        </div>
+        <p id="sourceNote" class="muted"></p>
+        <ul id="reasonsList" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <div class="label">Suggested Safe Reply</div>
+        <div id="safeReply" class="reply-box"></div>
+        <button id="copyReplyBtn" class="btn-secondary">Copy Safe Reply</button>
+      </section>
+
+      <section class="grid-2">
+        <div class="card do-card">
+          <div class="label do">What To Do</div>
+          <ul id="dosList" class="list"></ul>
+        </div>
+        <div class="card dont-card">
+          <div class="label dont">What NOT To Do</div>
+          <ul id="dontsList" class="list"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="label">Manual Check (Paste SMS / WhatsApp / URL)</div>
+        <textarea id="manualInput" rows="3" placeholder="Paste message or link to verify..."></textarea>
+        <button id="manualScanBtn" class="btn-primary">Check Fraud or Safe</button>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
