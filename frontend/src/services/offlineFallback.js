@@ -125,6 +125,130 @@ const LOCAL_SCENARIOS = [
     safety_tip_hi: 'तुरंत कॉल काटें, कोई भुगतान न करें और 1930 या cybercrime.gov.in पर शिकायत दर्ज करें।',
     xp_reward: 40,
   },
+  {
+    id: 6,
+    slug: 'electricity-disconnection-anydesk',
+    title_en: 'Electricity Disconnection & AnyDesk Scam',
+    title_hi: 'बिजली कटने और AnyDesk ऐप का स्कैम',
+    category: 'phishing',
+    difficulty: 'intermediate',
+    channel: 'SMS',
+    sender: '+91-70019-28374',
+    message_en:
+      'Dear consumer, your electricity power will be disconnected tonight at 9:30 PM because previous month bill was not updated. Call officer immediately & install AnyDesk for quick verification.',
+    message_hi:
+      'प्रिय उपभोक्ता, पिछले महीने का बिल अपडेट न होने के कारण आज रात 9:30 बजे आपकी बिजली काट दी जाएगी। तुरंत अधिकारी को कॉल करें और सत्यापन के लिए AnyDesk इंस्टॉल करें।',
+    correct_answer: 'scam',
+    red_flags: [
+      { id: 'anydesk', en: 'Asks to install AnyDesk screen-sharing app', hi: 'AnyDesk स्क्रीन-शेयरिंग ऐप इंस्टॉल करने को कहा जा रहा है' },
+      { id: 'night_threat', en: 'Same-night disconnection threat creates panic', hi: 'उसी रात बिजली कटने की धमकी देकर घबराहट पैदा करना' },
+    ],
+    explanation_en:
+      'Once you install AnyDesk or TeamViewer and share the 9-digit code, scammers see your screen, capture OTPs, and drain your banking apps.',
+    explanation_hi:
+      'AnyDesk या TeamViewer इंस्टॉल करके कोड देने पर स्कैमर आपके फोन की स्क्रीन देख सकते हैं और OTP चुराकर बैंक खाता खाली कर सकते हैं।',
+    safety_tip_en: 'Check your electricity bill status exclusively inside official utility portals or UPI bill-pay apps.',
+    safety_tip_hi: 'बिजली बिल की जांच हमेशा आधिकारिक बिजली बोर्ड पोर्टल या भरोसेमंद UPI बिल ऐप में ही करें।',
+    xp_reward: 35,
+  },
+  {
+    id: 7,
+    slug: 'india-post-redelivery-fee',
+    title_en: 'Rs 25 Courier Address Update Fee',
+    title_hi: '₹25 कूरियर पता अपडेट शुल्क मैसेज',
+    category: 'parcel_impersonation',
+    difficulty: 'intermediate',
+    channel: 'SMS',
+    sender: '+91-88991-00214',
+    message_en:
+      'India Post: Your parcel could not be delivered due to incomplete address. Update address and pay Rs 25 redelivery fee within 12 hours at http://indiapost-track.xyz',
+    message_hi:
+      'इंडिया पोस्ट: अधूरे पते के कारण आपका पार्सल डिलीवर नहीं हो सका। 12 घंटे के भीतर http://indiapost-track.xyz पर पता अपडेट करें और ₹25 शुल्क भरें।',
+    correct_answer: 'scam',
+    red_flags: [
+      { id: 'fake_indiapost', en: 'Official India Post uses indiapost.gov.in, not .xyz', hi: 'असली इंडिया पोस्ट indiapost.gov.in का उपयोग करता है, .xyz का नहीं' },
+      { id: 'small_fee_trap', en: 'Small Rs 25 fee tricks victims into entering card/CVV details', hi: '₹25 की छोटी रकम के बहाने कार्ड/CVV की जानकारी चुराई जाती है' },
+    ],
+    explanation_en:
+      'Smishing campaigns ask for a tiny fee like Rs 10-25 so users lower their guard and type their debit/credit card number, CVV, and OTP onto a phishing page.',
+    explanation_hi:
+      '₹10-25 जैसी छोटी रकम मांगकर लोगों का शक कम किया जाता है, ताकि वे नकली पेज पर अपना कार्ड नंबर, CVV और OTP दर्ज कर दें।',
+    safety_tip_en: 'Only track packages on the official courier website (ending in .gov.in for India Post) or shopping app.',
+    safety_tip_hi: 'पार्सल हमेशा आधिकारिक वेबसाइट (इंडिया पोस्ट के लिए .gov.in) या शॉपिंग ऐप पर ही ट्रैक करें।',
+    xp_reward: 30,
+  },
+  {
+    id: 8,
+    slug: 'friend-whatsapp-hospital-emergency',
+    title_en: 'Hacked Friend Emergency Money Request',
+    title_hi: 'परिचित के नाम से आपातकालीन पैसे की मांग',
+    category: 'social_lottery',
+    difficulty: 'advanced',
+    channel: 'WhatsApp',
+    sender: 'Unknown New Number',
+    message_en:
+      "Hey, it's Aman! My phone fell and broke, texting from a friend's number. Need Rs 12,000 urgently for hospital bill. My UPI isn't working — send to this QR/UPI ID fast, will return tonight!",
+    message_hi:
+      'अरे मैं अमन बोल रहा हूँ! मेरा फोन टूट गया है, दोस्त के नंबर से मैसेज कर रहा हूँ। अस्पताल के बिल के लिए तुरंत ₹12,000 चाहिए। इस नए UPI पर भेज दो, रात को वापस कर दूँगा!',
+    correct_answer: 'scam',
+    red_flags: [
+      { id: 'new_number_excuse', en: 'Claims phone broke to explain unknown number and avoid voice verification', hi: 'नए नंबर से मैसेज करने और कॉल न उठाने के लिए फोन टूटने का बहाना' },
+      { id: 'third_party_upi', en: 'Asks to send money urgently to an unfamiliar UPI ID', hi: 'जल्दबाजी में किसी अनजान UPI ID पर पैसे भेजने की मांग' },
+    ],
+    explanation_en: "Impersonation scams exploit emotional urgency ('hospital emergency') using stolen profile photos or hacked accounts.",
+    explanation_hi: "इमोशनल स्कैम में 'अस्पताल की इमरजेंसी' जैसी स्थिति बताकर और परिचित की फोटो लगाकर तुरंत पैसे मंगाए जाते हैं।",
+    safety_tip_en: 'Always call the person on their original saved number (or speak via voice) before sending emergency money.',
+    safety_tip_hi: 'आपातकालीन पैसे भेजने से पहले हमेशा उनके पुराने सेव किए गए नंबर पर कॉल करके आवाज से पुष्टि करें।',
+    xp_reward: 35,
+  },
+  {
+    id: 9,
+    slug: 'legitimate-college-workshop-notice',
+    title_en: 'Official Campus Cyber Workshop Reminder',
+    title_hi: 'आधिकारिक कॉलेज साइबर कार्यशाला सूचना',
+    category: 'social_lottery',
+    difficulty: 'beginner',
+    channel: 'Email / Notice',
+    sender: 'nss-cell@university.edu.in',
+    message_en:
+      'Reminder: Community Cyber Safety Awareness Camp starts tomorrow at 10:00 AM in Seminar Hall B. Entry is free with student ID. No registration fee or OTP required.',
+    message_hi:
+      'अनुस्मारक: सामुदायिक साइबर सुरक्षा जागरूकता शिविर कल सुबह 10:00 बजे सेमिनार हॉल B में शुरू होगा। छात्र ID के साथ प्रवेश निःशुल्क है। कोई शुल्क या OTP आवश्यक नहीं है।',
+    correct_answer: 'safe',
+    red_flags: [
+      { id: 'edu_domain', en: 'Sent from official .edu.in institutional address', hi: 'आधिकारिक .edu.in संस्थान के ईमेल से भेजा गया' },
+      { id: 'no_money_or_link', en: 'No payment request, no urgency threat, no suspicious external link', hi: 'कोई भुगतान मांग, धमकी या संदिग्ध बाहरी लिंक नहीं है' },
+    ],
+    explanation_en: 'This notice comes from an institutional address, asks for zero money or credentials, and simply provides schedule details.',
+    explanation_hi: 'यह सूचना आधिकारिक शैक्षणिक पते से आई है और इसमें न कोई पैसा मांगा गया है न ही कोई संदिग्ध लिंक है।',
+    safety_tip_en: 'Legitimate campus or community events never ask for bank OTPs or UPI transfers in notices.',
+    safety_tip_hi: 'असली कॉलेज या सामुदायिक कार्यक्रम कभी भी नोटिस में बैंक OTP या UPI ट्रांसफर नहीं मांगते।',
+    xp_reward: 20,
+  },
+  {
+    id: 10,
+    slug: 'internship-security-deposit-scam',
+    title_en: 'Fake Paid Internship Laptop Deposit',
+    title_hi: 'फर्जी पेड इंटर्नशिप लैपटॉप सिक्योरिटी डिपॉजिट',
+    category: 'job_scam',
+    difficulty: 'intermediate',
+    channel: 'Email',
+    sender: 'hr-careers@tcs-hiring-portal.xyz',
+    message_en:
+      'Congratulations! You are shortlisted for our Summer Paid Internship (Stipend Rs 25,000/month). Pay Rs 2,500 refundable laptop dispatch fee within 2 hours to confirm your offer letter.',
+    message_hi:
+      'बधाई हो! आपको हमारी समर पेड इंटर्नशिप (₹25,000/माह) के लिए चुना गया है। ऑफर लेटर पक्का करने के लिए 2 घंटे के भीतर ₹2,500 रिफंडेबल लैपटॉप डिस्पैच फीस जमा करें।',
+    correct_answer: 'scam',
+    red_flags: [
+      { id: 'lookalike_hr_domain', en: "Spoofed HR domain 'tcs-hiring-portal.xyz' instead of official company domain", hi: "आधिकारिक कंपनी डोमेन के बजाय नकली 'tcs-hiring-portal.xyz' डोमेन" },
+      { id: 'laptop_deposit', en: "Asks candidates to pay a 'refundable laptop/ID fee' in 2 hours", hi: "2 घंटे में 'रिफंडेबल लैपटॉप फीस' जमा करने का दबाव" },
+    ],
+    explanation_en: 'Students and freshers are prime targets for fake internship offer letters demanding security deposits for laptops, ID cards, or training.',
+    explanation_hi: 'छात्रों को अक्सर नकली ऑफर लेटर भेजकर लैपटॉप, ID कार्ड या ट्रेनिंग फीस के नाम पर ठगा जाता है।',
+    safety_tip_en: "Verify job/internship offers exclusively on the company's official career portal (e.g. tcs.com/careers).",
+    safety_tip_hi: 'नौकरी या इंटर्नशिप ऑफर की पुष्टि केवल कंपनी के आधिकारिक करियर पोर्टल पर ही करें।',
+    xp_reward: 35,
+  },
 ]
 
 const LOCAL_MODULES = [
@@ -378,45 +502,229 @@ const LOCAL_COMMUNITY_STATS = {
   ],
 }
 
+const LOCAL_PROGRESS_KEY = 'cyber_shield_local_progress_v1'
+
+function defaultLocalState() {
+  return {
+    learnerName: '',
+    xp: 0,
+    scansCompleted: 0,
+    solvedScenarioIds: [],
+    completedModules: {},
+    badges: [],
+  }
+}
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem(LOCAL_PROGRESS_KEY)
+    if (!raw) return defaultLocalState()
+    const parsed = JSON.parse(raw)
+    return {
+      learnerName: typeof parsed.learnerName === 'string' ? parsed.learnerName : '',
+      xp: Number(parsed.xp) || 0,
+      scansCompleted: Number(parsed.scansCompleted) || 0,
+      solvedScenarioIds: Array.isArray(parsed.solvedScenarioIds) ? parsed.solvedScenarioIds : [],
+      completedModules: parsed.completedModules && typeof parsed.completedModules === 'object' ? parsed.completedModules : {},
+      badges: Array.isArray(parsed.badges) ? parsed.badges : [],
+    }
+  } catch {
+    return defaultLocalState()
+  }
+}
+
+function saveLocalState(state) {
+  try {
+    localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(state))
+  } catch {
+    // Ignore storage quota errors in restricted browsers.
+  }
+}
+
+function evaluateLocalBadges(state) {
+  const existingIds = new Set(state.badges.map((b) => b.badge_id))
+  const completedModIds = Object.keys(state.completedModules).map(Number)
+  const rules = [
+    {
+      ok: state.scansCompleted >= 1,
+      badge_id: 'first_scan',
+      title_en: 'First Threat Scan',
+      title_hi: 'पहला खतरा स्कैन',
+      description_en: 'Completed your first scam message or URL scan.',
+      description_hi: 'अपना पहला स्कैम संदेश या URL स्कैन पूरा किया।',
+    },
+    {
+      ok: completedModIds.includes(1),
+      badge_id: 'phishing_detective',
+      title_en: 'Phishing Detective',
+      title_hi: 'फिशिंग जासूस',
+      description_en: 'Completed the Phishing & Fake KYC module.',
+      description_hi: 'फिशिंग और नकली KYC मॉड्यूल पूरा किया।',
+    },
+    {
+      ok: completedModIds.includes(2),
+      badge_id: 'upi_guardian',
+      title_en: 'UPI Guardian',
+      title_hi: 'UPI रक्षक',
+      description_en: 'Mastered UPI, QR & OTP fraud prevention.',
+      description_hi: 'UPI, QR और OTP धोखाधड़ी से बचाव में दक्षता हासिल की।',
+    },
+    {
+      ok: state.solvedScenarioIds.length >= 5,
+      badge_id: 'scam_spotter',
+      title_en: 'Scam Spotter',
+      title_hi: 'स्कैम पहचानकर्ता',
+      description_en: 'Correctly solved 5 interactive scam simulations.',
+      description_hi: '5 इंटरैक्टिव स्कैम सिमुलेशन सही ढंग से हल किए।',
+    },
+    {
+      ok: completedModIds.length >= LOCAL_MODULES.length && state.xp >= 200,
+      badge_id: 'cyber_guardian',
+      title_en: 'Cyber Guardian',
+      title_hi: 'साइबर रक्षक',
+      description_en: 'Completed all 4 Cyber Shield awareness modules.',
+      description_hi: 'सभी 4 साइबर शील्ड जागरूकता मॉड्यूल पूरे किए।',
+    },
+  ]
+
+  const newlyUnlocked = []
+  for (const r of rules) {
+    if (r.ok && !existingIds.has(r.badge_id)) {
+      const badge = {
+        badge_id: r.badge_id,
+        title_en: r.title_en,
+        title_hi: r.title_hi,
+        description_en: r.description_en,
+        description_hi: r.description_hi,
+      }
+      state.badges.push(badge)
+      existingIds.add(r.badge_id)
+      newlyUnlocked.push({ badge_id: r.badge_id, title_en: r.title_en, title_hi: r.title_hi })
+    }
+  }
+  return newlyUnlocked
+}
+
+export function setLocalLearnerName(name) {
+  const state = loadLocalState()
+  state.learnerName = name.trim()
+  saveLocalState(state)
+  return getFallbackUserProgress()
+}
+
+export function clearLocalLearnerName() {
+  const state = loadLocalState()
+  state.learnerName = ''
+  saveLocalState(state)
+}
+
+export function getFallbackUserProgress() {
+  const state = loadLocalState()
+  const modulesDone = Object.keys(state.completedModules).length
+  const scenariosDone = state.solvedScenarioIds.length
+  const score = Math.min(
+    100,
+    15 + scenariosDone * 5 + modulesDone * 10 + Math.min(20, state.scansCompleted * 4)
+  )
+  const level = Math.max(1, Math.floor(state.xp / 100) + 1)
+  return {
+    user: {
+      id: 1,
+      name: state.learnerName || 'Community Learner',
+      role: state.learnerName ? 'learner' : 'guest',
+      xp: state.xp,
+      level,
+    },
+    cyber_safety_score: score,
+    scans_completed: state.scansCompleted,
+    scenarios_mastered: scenariosDone,
+    total_scenarios: LOCAL_SCENARIOS.length,
+    modules_completed: modulesDone,
+    total_modules: LOCAL_MODULES.length,
+    badges: state.badges,
+    offline_mode: true,
+  }
+}
+
 export function fallbackAnalyzeMessage(text, channel = 'sms') {
-  const lower = text.toLowerCase()
+  const cleaned = text.trim()
   let score = 0
   const indicators = []
 
   const checks = [
     {
-      re: /(urgent|blocked|suspended|freeze|today|tonight|turant|band ho jayega|तुरंत|बंद हो जाएगा)/i,
-      pts: 25,
-      en: 'Creates fear or urgency to force quick action.',
-      hi: 'जल्दबाजी और डर का दबाव बनाया जा रहा है।',
+      re: /\b(?:urgent|immediately|today|within \d+ hours?|tonight|suspended|blocked|freeze|deactivated|disconnected|arrest|seized|turant|aaj hi|band ho jayega|kat jayegi)\b|(?:तुरंत|आज ही|बंद हो जाएगा|कट जाएगी|गिरफ्तारी)/i,
+      pts: 24,
+      en: 'Creates fear or urgency threatening account suspension, disconnection, or legal action.',
+      hi: 'खाता बंद होने, कनेक्शन कटने या कानूनी कार्रवाई की धमकी देकर जल्दबाजी का दबाव बनाया जा रहा है।',
     },
     {
-      re: /(kyc|pan|aadhaar|netbanking|electricity|bijli|customs|digital arrest|केवाईसी|बिजली)/i,
+      re: /\b(?:kyc|pan card|aadhaar|netbanking|electricity|bijli bill|customs|trai|cbi|fedex|digital arrest)\b|(?:केवाईसी|आधार|पैन कार्ड|बिजली बिल|कस्टम्स|डिजिटल अरेस्ट)/i,
       pts: 22,
-      en: 'Mentions sensitive KYC, utility bill, or authority claim.',
-      hi: 'संवेदनशील KYC, बिल या सरकारी/बैंक दावे का उपयोग किया गया है।',
+      en: 'Unverified KYC, utility bill, or authority impersonation claim.',
+      hi: 'अनाधिकारिक KYC, बिजली बिल या सरकारी/कूरियर एजेंसी के नाम पर फर्जी दावा।',
     },
     {
-      re: /(qr|upi pin|mpin|otp|cvv|anydesk|teamviewer|ओटीपी|क्यूआर)/i,
-      pts: 30,
-      en: 'Asks for QR scan, UPI PIN, OTP, or remote-access app.',
-      hi: 'QR स्कैन, UPI PIN, OTP या रिमोट-एक्सेस ऐप मांगा जा रहा है।',
+      re: /(?:scan|accept|approve|enter|daalein|dalo).{0,45}(?:qr|upi pin|mpin|collect request).{0,45}(?:receive|get|refund|cashback|paise|aa jayenge)|(?:qr\s*code|qr|upi pin|mpin).{0,45}(?:scan|daalein|dalo|enter).{0,45}(?:receive|refund|cashback|paise|aa jayenge)|(?:aa jayenge|paise|receive|refund).{0,60}(?:scan\s*qr|qr\s*code|upi pin|mpin)|(?:क्यूआर|पिन डालें)/i,
+      pts: 65,
+      en: 'UPI deception: asks for QR scan or UPI PIN under the pretext of receiving money.',
+      hi: 'UPI धोखाधड़ी: पैसे मिलने या रिफंड के बहाने QR स्कैन या UPI PIN डालने को कहा जा रहा है।',
     },
     {
-      re: /(http:\/\/|\.(xyz|top|click|tk)|bit\.ly|tinyurl|telegram|registration fee|lottery|badhai)/i,
+      re: /\b(?:share|send|enter|update|batayein|bhejein)\b.{0,30}\b(?:otp|cvv|pin|mpin|password|card number|bank detail)\b|(?:ओटीपी|सीवीवी|पिन|पासवर्ड).{0,20}(?:बताएं|भेजें|डालें)/i,
       pts: 28,
-      en: 'Contains suspicious link, fee demand, or prize/job lure.',
-      hi: 'संदिग्ध लिंक, फीस की मांग या इनाम/नौकरी का लालच शामिल है।',
+      skipIfProtective: true,
+      en: 'Requests sensitive credentials (OTP, CVV, PIN, or password).',
+      hi: 'संवेदनशील जानकारी (OTP, CVV, PIN या पासवर्ड) मांगी जा रही है।',
+    },
+    {
+      re: /\b(?:anydesk|teamviewer|quicksupport|rustdesk|screen shar)\b|\b[\w.-]+\.(?:apk|exe|zip|msi|bat|scr)\b|\b(?:apk|exe|zip)\s+(?:file|download|installer)\b/i,
+      pts: 34,
+      en: 'Asks to install remote-access apps or harmful files (.apk, .exe, .zip).',
+      hi: 'रिमोट-एक्सेस ऐप या संदिग्ध फ़ाइल (.apk/.exe/.zip) डाउनलोड करने को कहा जा रहा है।',
+    },
+    {
+      re: /\b(?:work from home|part[- ]?time job|liking youtube|telegram task|registration (?:fee|deposit)|security deposit|joining fee|laptop dispatch fee|ghar baithe|kamayein)\b|(?:घर बैठे|रुपये कमाएं|टेलीग्राम|टास्क पूरे)/i,
+      pts: 26,
+      en: 'Job/internship lure or upfront registration/deposit fee demand.',
+      hi: 'अवास्तविक नौकरी का लालच या रजिस्ट्रेशन/लैपटॉप फीस की मांग।',
+    },
+    {
+      re: /\b(?:congratulations|badhai ho|lucky draw|won rs|winner|free iphone|giveaway|processing fee)\b|(?:बधाई हो|लॉटरी|इनाम|प्रोसेसिंग फीस)/i,
+      pts: 25,
+      en: 'Fake lottery, prize, or giveaway demanding a processing fee.',
+      hi: 'फर्जी लॉटरी या इनाम का झांसा देकर प्रोसेसिंग फीस की मांग।',
+    },
+    {
+      re: /\b(?:online poker|real money|casino|betting|jackpot|sportsbook|teen patti|rummy cash|aviator|poker sites)\b/i,
+      pts: 35,
+      en: 'Real-money gambling, online poker, casino, or betting promotion detected.',
+      hi: 'रियल-मनी गैंबलिंग, ऑनलाइन पोकर, कसीनो या सट्टेबाजी का प्रचार मिला है।',
+    },
+    {
+      re: /\b(?:welcome bonus|instant cash|deposit bonus|million guaranteed|\d{2,3}%\s*up to\s*[\$₹]|standard terms and conditions apply)\b/i,
+      pts: 34,
+      en: "Aggressive bonus/cash ad ('300% bonus', 'instant cash', 'guaranteed') with fine-print T&C trap.",
+      hi: "'300% बोनस', 'इंस्टेंट कैश' या 'गारंटीड' जैसे आक्रामक विज्ञापन और छिपी हुई शर्तें।",
     },
   ]
 
-  const isProtective = /(do not share|never share|साझा न करें).{0,35}(otp|pin)/i.test(text)
+  const isProtective = /(?:do not share|never share|don't share|mat batayein|साझा न करें|मत बताएं).{0,40}(?:otp|pin|code)/i.test(cleaned)
   for (const item of checks) {
-    const match = text.match(item.re)
+    if (item.skipIfProtective && isProtective) continue
+    const match = cleaned.match(item.re)
     if (match) {
-      if (isProtective && item.pts === 30) continue
       score += item.pts
       indicators.push({ code: 'local_rule', en: item.en, hi: item.hi, severity: 'high', matched_text: match[0] })
+    }
+  }
+
+  const urlMatches = cleaned.match(/(?:https?:\/\/|www\.)[^\s<>"']+/gi) || []
+  for (const foundUrl of urlMatches.slice(0, 2)) {
+    const urlRes = evaluateUrlSignals(foundUrl)
+    if (urlRes.score > 0) {
+      score += Math.min(35, Math.round(urlRes.score * 0.6))
+      indicators.push(...urlRes.indicators.slice(0, 2))
     }
   }
 
@@ -429,6 +737,12 @@ export function fallbackAnalyzeMessage(text, channel = 'sms') {
       severity: 'safe',
     })
   }
+
+  const state = loadLocalState()
+  state.scansCompleted += 1
+  state.xp += 10
+  evaluateLocalBadges(state)
+  saveLocalState(state)
 
   const level = score >= 80 ? 'very_high' : score >= 60 ? 'high' : score >= 30 ? 'medium' : 'low'
   return {
@@ -450,7 +764,7 @@ export function fallbackAnalyzeMessage(text, channel = 'sms') {
   }
 }
 
-export function fallbackAnalyzeUrl(url) {
+function evaluateUrlSignals(url) {
   const lower = url.toLowerCase().trim()
   let score = 0
   const indicators = []
@@ -459,11 +773,11 @@ export function fallbackAnalyzeUrl(url) {
     score += 20
     indicators.push({ code: 'http', en: 'Uses unencrypted HTTP instead of HTTPS.', hi: 'HTTPS के बजाय असुरक्षित HTTP का उपयोग।', severity: 'medium' })
   }
-  if (/\.(xyz|top|click|tk|buzz|support)(\/|$|\?)/i.test(lower)) {
+  if (/\.(xyz|top|click|tk|buzz|support|cfd|icu)(\/|$|\?)/i.test(lower)) {
     score += 35
     indicators.push({ code: 'tld', en: 'Uses high-abuse domain extension (.xyz/.top/.click).', hi: 'संदिग्ध डोमेन एक्सटेंशन (.xyz/.top/.click) मिला।', severity: 'high' })
   }
-  if (/(bit\.ly|tinyurl\.com|rb\.gy|cutt\.ly)/i.test(lower)) {
+  if (/(bit\.ly|tinyurl\.com|rb\.gy|cutt\.ly|t\.co|rebrand\.ly|tiny\.cc)/i.test(lower)) {
     score += 30
     indicators.push({ code: 'shortener', en: 'Shortened URL hides true destination.', hi: 'शॉर्ट लिंक असली वेबसाइट छिपाता है।', severity: 'medium' })
   }
@@ -471,15 +785,42 @@ export function fallbackAnalyzeUrl(url) {
     score += 40
     indicators.push({ code: 'ip', en: 'Uses raw IP address instead of domain name.', hi: 'डोमेन के बजाय सीधे IP एड्रेस का उपयोग।', severity: 'high' })
   }
-  if (/(kyc|verify|update|login|claim|reward)/i.test(lower) && !/(onlinesbi\.sbi|uidai\.gov\.in|sbi\.co\.in)/i.test(lower)) {
+  if (/xn--/.test(lower)) {
+    score += 35
+    indicators.push({ code: 'punycode', en: 'Uses Punycode lookalike domain characters.', hi: 'नकली Punycode डोमेन अक्षर मिले।', severity: 'high' })
+  }
+  if (/(amaz0n|paypa1|sb1|hdfcbankk|ic1ci|fl1pkart|g00gle)/i.test(lower)) {
+    score += 45
+    indicators.push({ code: 'typosquat', en: 'Typosquatting lookalike brand spelling detected (e.g. 0/1 substitution).', hi: 'नकली वर्तनी (Typosquatting) द्वारा ब्रांड की नकल पकड़ी गई।', severity: 'high' })
+  }
+  if (/\/[^/?#\s]+\.(?:apk|exe|zip|msi|bat|scr)(?:$|[?#])/i.test(lower)) {
+    score += 38
+    indicators.push({ code: 'dangerous_download', en: 'Points to potentially harmful file download (.apk/.exe/.zip).', hi: 'संदिग्ध फ़ाइल डाउनलोड (.apk/.exe/.zip) लिंक मिला।', severity: 'high' })
+  }
+  if (
+    /(kyc|verify|update|login|claim|reward|sbi|hdfc|icici|paytm|indiapost|uidai|tcs-hiring)/i.test(lower) &&
+    !/(onlinesbi\.sbi|sbi\.co\.in|uidai\.gov\.in|indiapost\.gov\.in|hdfcbank\.com|icicibank\.com|tcs\.com)/i.test(lower)
+  ) {
     score += 25
-    indicators.push({ code: 'keywords', en: 'Contains sensitive phishing action keywords (kyc/verify/login).', hi: 'लिंक में संवेदनशील शब्द (kyc/verify/login) शामिल हैं।', severity: 'high' })
+    indicators.push({ code: 'keywords', en: 'Contains sensitive bank/brand/phishing keywords on an unverified domain.', hi: 'असत्यापित डोमेन पर संवेदनशील बैंक/KYC शब्द मिले।', severity: 'high' })
   }
 
-  score = Math.min(100, score)
+  return { score: Math.min(100, score), indicators }
+}
+
+export function fallbackAnalyzeUrl(url) {
+  const lower = url.toLowerCase().trim()
+  const { score, indicators } = evaluateUrlSignals(url)
+
   if (indicators.length === 0) {
     indicators.push({ code: 'official', en: 'No suspicious URL patterns detected.', hi: 'कोई संदिग्ध URL पैटर्न नहीं मिला।', severity: 'safe' })
   }
+
+  const state = loadLocalState()
+  state.scansCompleted += 1
+  state.xp += 10
+  evaluateLocalBadges(state)
+  saveLocalState(state)
 
   const level = score >= 80 ? 'very_high' : score >= 60 ? 'high' : score >= 30 ? 'medium' : 'low'
   return {
@@ -517,6 +858,17 @@ export function fallbackSubmitSimulation(payload) {
   const expected = new Set(sc.red_flags.map((f) => f.id))
   const matched = (payload.flagged_clues || []).filter((id) => expected.has(id)).length
   const modMatch = LOCAL_MODULES.find((m) => m.category === sc.category) || LOCAL_MODULES[0]
+
+  const state = loadLocalState()
+  const alreadySolved = state.solvedScenarioIds.includes(sc.id)
+  const xpEarned = isCorrect ? (alreadySolved ? 5 : sc.xp_reward) : 5
+  state.xp += xpEarned
+  if (isCorrect && !alreadySolved) {
+    state.solvedScenarioIds.push(sc.id)
+  }
+  const newlyUnlocked = evaluateLocalBadges(state)
+  saveLocalState(state)
+
   return {
     scenario_id: sc.id,
     is_correct: isCorrect,
@@ -531,14 +883,28 @@ export function fallbackSubmitSimulation(payload) {
     safety_tip_hi: sc.safety_tip_hi,
     dos: sc.correct_answer === 'safe' ? LOCAL_MODULES[0].dos : modMatch.dos,
     donts: sc.correct_answer === 'safe' ? LOCAL_MODULES[0].donts : modMatch.donts,
-    xp_earned: isCorrect ? sc.xp_reward : 5,
-    newly_unlocked_badges: [],
+    xp_earned: xpEarned,
+    newly_unlocked_badges: newlyUnlocked,
     offline_mode: true,
   }
 }
 
 export function getFallbackModules() {
-  return { modules: LOCAL_MODULES, completed_count: 0, total_modules: LOCAL_MODULES.length, offline_mode: true }
+  const state = loadLocalState()
+  const modules = LOCAL_MODULES.map((m) => {
+    const bestScore = state.completedModules[m.id]
+    return {
+      ...m,
+      completed: bestScore !== undefined,
+      best_quiz_score: bestScore || 0,
+    }
+  })
+  return {
+    modules,
+    completed_count: Object.keys(state.completedModules).length,
+    total_modules: LOCAL_MODULES.length,
+    offline_mode: true,
+  }
 }
 
 export function fallbackCompleteModule(moduleId, answers) {
@@ -546,18 +912,37 @@ export function fallbackCompleteModule(moduleId, answers) {
   const correctCount = mod.quiz.reduce((acc, q, idx) => acc + (answers[idx] === q.correct_index ? 1 : 0), 0)
   const score = Math.round((correctCount / mod.quiz.length) * 100)
   const passed = score >= 60
+
+  const state = loadLocalState()
+  const prevBest = state.completedModules[mod.id]
+  const xpEarned = passed ? (prevBest !== undefined ? 10 : mod.xp_reward) : 5
+  state.xp += xpEarned
+  if (passed) {
+    state.completedModules[mod.id] = Math.max(prevBest || 0, score)
+  }
+  const newlyUnlocked = evaluateLocalBadges(state)
+  saveLocalState(state)
+
   return {
     module_id: mod.id,
     correct_count: correctCount,
     total_questions: mod.quiz.length,
     quiz_score: score,
     passed,
-    xp_earned: passed ? mod.xp_reward : 5,
+    xp_earned: xpEarned,
     correct_indices: mod.quiz.map((q) => q.correct_index),
+    newly_unlocked_badges: newlyUnlocked,
     offline_mode: true,
   }
 }
 
 export function getFallbackCommunityStats() {
-  return { ...LOCAL_COMMUNITY_STATS, offline_mode: true }
+  const state = loadLocalState()
+  return {
+    ...LOCAL_COMMUNITY_STATS,
+    total_community_learners: LOCAL_COMMUNITY_STATS.total_community_learners + (state.learnerName ? 1 : 0),
+    total_scans_analyzed: LOCAL_COMMUNITY_STATS.total_scans_analyzed + state.scansCompleted,
+    modules_completed_total: LOCAL_COMMUNITY_STATS.modules_completed_total + Object.keys(state.completedModules).length,
+    offline_mode: true,
+  }
 }

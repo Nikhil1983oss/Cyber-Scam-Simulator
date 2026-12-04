@@ -101,6 +101,24 @@ def test_url_detection_static_only(client: TestClient) -> None:
     assert good_url.json()["risk_score"] < 30
     assert good_url.json()["is_official_domain"] is True
 
+    typo_url = client.post("/api/detection/url", json={"url": "https://amaz0n.in/login"})
+    assert typo_url.status_code == 200
+    assert typo_url.json()["risk_score"] >= 60
+    typo_codes = {ind["code"] for ind in typo_url.json()["indicators"]}
+    assert "typosquatting_homoglyph" in typo_codes
+    assert "known_blacklist_match" in typo_codes
+
+    exe_url = client.post("/api/detection/url", json={"url": "http://docs-verify.online/download/update.exe"})
+    assert exe_url.status_code == 200
+    assert exe_url.json()["risk_score"] >= 60
+    exe_codes = {ind["code"] for ind in exe_url.json()["indicators"]}
+    assert "harmful_file_download" in exe_codes
+
+    safe_amazon = client.post("/api/detection/url", json={"url": "https://amazon.in"})
+    assert safe_amazon.status_code == 200
+    assert safe_amazon.json()["risk_score"] < 30
+    assert safe_amazon.json()["is_official_domain"] is True
+
 
 def test_auth_simulation_and_lms_flow(client: TestClient) -> None:
     reg = client.post(

@@ -12,7 +12,6 @@ import {
   LogIn,
   LogOut,
   Wifi,
-  WifiOff,
   Puzzle,
 } from 'lucide-react'
 
@@ -62,7 +61,7 @@ export default function Navbar({
           </div>
         </button>
 
-        <nav className="flex items-center gap-1 overflow-x-auto py-1">
+        <nav className="order-3 w-full xl:order-none xl:w-auto flex flex-wrap items-center gap-1 py-1">
           {NAV_ITEMS.map(({ id, icon: Icon, key }) => {
             const active = activeTab === id
             return (
@@ -70,7 +69,7 @@ export default function Navbar({
                 key={id}
                 type="button"
                 onClick={() => onSelectTab(id)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition cursor-pointer whitespace-nowrap ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
                     : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'
@@ -88,10 +87,10 @@ export default function Navbar({
             className={`hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border ${
               backendOnline
                 ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-                : 'bg-rose-500/10 text-rose-300 border-rose-500/30'
+                : 'bg-cyan-500/10 text-cyan-200 border-cyan-500/30'
             }`}
           >
-            {backendOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
+            {backendOnline ? <Wifi className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5" />}
             <span>{backendOnline ? t('status.online') : t('status.offline')}</span>
           </div>
 

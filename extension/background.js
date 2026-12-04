@@ -9,17 +9,27 @@ function localAssess({ url = '', text = '', links = [], images = [] }) {
   const reasons = []
   const targets = []
 
-  if (/\.(xyz|top|click|tk|buzz|support)(\/|$|\?)/i.test(url)) {
+  if (/\.(xyz|top|click|tk|buzz|support|online|site|shop|icu|cfd)(\/|$|\?)/i.test(url)) {
     score += 38
-    reasons.push('Current website uses a high-risk domain (.xyz / .top / .click)')
+    reasons.push('Current website uses a high-risk domain (.xyz / .top / .click / .online)')
     targets.push('Website')
+  }
+  if (/(amaz0n|paypa1|sb1|hdfcbankk|ic1ci|fl1pkart|g00gle|sbi-kyc-update|indiapost-track|hdfc-rewards-redeem|wa-security-check|paytm-limit-boost)/i.test(combined)) {
+    score += 65
+    reasons.push('Typosquatting or known blacklisted phishing domain detected')
+    targets.push('Website/Link')
+  }
+  if (/[\w.-]+\.(?:apk|exe|zip|msi|bat|scr)(?:$|[?#\s])/i.test(combined)) {
+    score += 36
+    reasons.push('Potentially harmful executable/archive download (.apk/.exe/.zip) detected')
+    targets.push('Download')
   }
   if (/^http:\/\//i.test(url) && !/localhost|127\.0\.0\.1/.test(url)) {
     score += 20
     reasons.push('Unencrypted HTTP website connection')
     targets.push('Website')
   }
-  if (/\.(xyz|top|click|tk|buzz)(\/|$|\?)/i.test(linkBlob) || /(bit\.ly|tinyurl\.com|rb\.gy)/i.test(linkBlob)) {
+  if (/\.(xyz|top|click|tk|buzz|online|site)(\/|$|\?)/i.test(linkBlob) || /(bit\.ly|tinyurl\.com|rb\.gy|cutt\.ly|rebrand\.ly|tiny\.cc|t\.co)/i.test(linkBlob)) {
     score += 32
     reasons.push('Suspicious or shortened link visible on screen while scrolling')
     targets.push('Link')

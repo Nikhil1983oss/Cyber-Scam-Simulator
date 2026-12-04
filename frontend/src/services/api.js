@@ -1,4 +1,5 @@
 import {
+  clearLocalLearnerName,
   fallbackAnalyzeMessage,
   fallbackAnalyzeUrl,
   fallbackCompleteModule,
@@ -6,6 +7,8 @@ import {
   getFallbackCommunityStats,
   getFallbackModules,
   getFallbackScenarios,
+  getFallbackUserProgress,
+  setLocalLearnerName,
 } from './offlineFallback'
 
 const API_BASE = import.meta.env.VITE_API_BASE || ''
@@ -37,7 +40,14 @@ async function request(path, options = {}) {
     headers,
   })
 
-  const data = await res.json().catch(() => ({}))
+  const contentType = res.headers.get('content-type') || ''
+  if (!contentType.includes('application/json')) {
+    throw new Error('Backend API unavailable')
+  }
+
+  const data = await res.json().catch(() => {
+    throw new Error('Invalid JSON response')
+  })
   if (!res.ok) {
     throw new Error(data.detail || `Request failed (${res.status})`)
   }
@@ -94,17 +104,16 @@ export const api = {
   getUserProgress: () =>
     withFallback(
       () => request('/api/users/progress'),
-      () => ({
-        user: { id: 1, name: 'Community Learner', role: 'guest', xp: 0, level: 1 },
-        cyber_safety_score: 25,
-        scans_completed: 0,
-        scenarios_mastered: 0,
-        total_scenarios: 5,
-        modules_completed: 0,
-        total_modules: 4,
-        badges: [],
-      })
+      () => getFallbackUserProgress()
     ),
+  setLocalProfile: (name) => setLocalLearnerName(name),
+  clearLocalProfile: () => clearLocalLearnerName(),
+  getExtensionDownloadUrl: (backendOnline) =>
+    backendOnline && API_BASE
+      ? `${API_BASE}/api/extension/download`
+      : backendOnline
+        ? '/api/extension/download'
+        : '/downloads/cyber-shield-extension.zip',
   getCommunityStats: () =>
     withFallback(() => request('/api/community/stats'), () => getFallbackCommunityStats()),
 }

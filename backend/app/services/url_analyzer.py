@@ -8,31 +8,17 @@ from typing import Any
 from urllib.parse import urlparse
 
 from app.services.risk_engine import build_dos_and_donts, build_recommendations, classify_risk
-
-SUSPICIOUS_TLDS = {
-    "xyz", "top", "click", "tk", "ml", "ga", "cf", "gq", "loan", "win", "work", "vip", "buzz", "support",
-}
-URL_SHORTENERS = {
-    "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "cutt.ly", "rb.gy", "shorturl.at",
-}
-TRUSTED_INDIAN_DOMAINS = {
-    "sbi.co.in", "onlinesbi.sbi", "hdfcbank.com", "icicibank.com", "axisbank.com", "npci.org.in",
-    "uidai.gov.in", "myaadhaar.uidai.gov.in", "cybercrime.gov.in", "irctc.co.in", "incometax.gov.in",
-    "amazon.in", "flipkart.com", "paytm.com", "phonepe.com", "google.com", "gov.in",
-}
-BRAND_TOKENS = (
-    "sbi", "hdfc", "icici", "axis", "kotak", "paytm", "phonepe", "gpay", "googlepay",
-    "npci", "uidai", "aadhaar", "pan", "irctc", "indiapost", "fedex", "amazon", "flipkart",
-    "netflix", "instagram", "whatsapp", "incometax", "fastag",
+from app.services.threat_patterns import (
+    BRAND_TOKENS,
+    PHISHING_PATH_WORDS,
+    SUSPICIOUS_TLDS,
+    URL_SHORTENERS,
+    find_dangerous_download,
+    find_typosquatted_brands,
+    has_ephemeral_domain_pattern,
+    is_official_domain as _is_official_domain,
+    match_local_blacklist,
 )
-PHISHING_PATH_WORDS = (
-    "kyc", "verify", "update", "login", "signin", "suspend", "block", "claim", "reward",
-    "refund", "prize", "appeal", "wallet", "mpin", "otp", "pan-link",
-)
-
-
-def _is_official_domain(host: str) -> bool:
-    return any(host == dom or host.endswith("." + dom) for dom in TRUSTED_INDIAN_DOMAINS)
 
 
 def _has_ip_host(host: str) -> bool:
@@ -51,7 +37,7 @@ def analyze_url_string(raw_url: str) -> dict[str, Any]:
 
     host = (parsed.hostname or "").lower()
     scheme = (parsed.scheme or "").lower()
-    path_and_query = f"{parsed.path or ''}?{parsed.query or ''}".lower()
+    path_and_query = f"{parsed.path or ''}{'?' + parsed.query if parsed.query else ''}".lower()
 
     score = 0
     indicators: list[dict[str, str]] = []
@@ -166,9 +152,61 @@ def analyze_url_string(raw_url: str) -> dict[str, Any]:
         add_indicator(
             min(26, 10 + len(matched_paths) * 5),
             "phishing_keywords",
-            f"Sensitive action keywords in URL ({', '.join(matched_paths[:4])}).",
-            f"URL में संवेदनशील शब्द ({', '.join(matched_paths[:4])}) पाए गए।",
+            f"Sensitive payment/login/KYC form keywords in URL ({', '.join(matched_paths[:4])}).",
+            f"URL में संवेदनशील भुगतान/लॉगिन/KYC शब्द ({', '.join(matched_paths[:4])}) पाए गए।",
             "high",
+        )
+
+    if cleaned.lower().startswith("http://") and not official and any(
+        kw in path_and_query or kw in host
+        for kw in ("login", "signin", "password", "card", "cvv", "otp", "upi", "pin", "mpin", "aadhaar", "pan", "pay")
+    ):
+        add_indicator(
+            20,
+            "insecure_credential_form",
+            "Asks for login, card, OTP, or UPI details over unencrypted HTTP (no valid HTTPS lock).",
+            "बिना सुरक्षित HTTPS लॉक (HTTP) के लॉगिन, कार्ड, OTP या UPI विवरण मांगे जा रहे हैं।",
+            "high",
+        )
+
+    typosquat_hits = find_typosquatted_brands(host) if host else []
+    if typosquat_hits:
+        categories.add("impersonation")
+        add_indicator(
+            38,
+            "typosquatting_homoglyph",
+            f"Typosquatting / lookalike spelling trick impersonating {', '.join(typosquat_hits)} (e.g. 0/1 substitution).",
+            f"नकली वर्तनी (Typosquatting) द्वारा {', '.join(typosquat_hits)} ब्रांड की नकल की जा रही है।",
+            "high",
+        )
+
+    dangerous_file = find_dangerous_download(path_and_query)
+    if dangerous_file:
+        categories.add("remote_access")
+        add_indicator(
+            36,
+            "harmful_file_download",
+            f"Points to a potentially harmful executable/archive download ({dangerous_file}).",
+            f"यह लिंक संदिग्ध फ़ाइल डाउनलोड ({dangerous_file}) की ओर ले जाता है।",
+            "high",
+        )
+
+    if host and match_local_blacklist(host):
+        add_indicator(
+            45,
+            "known_blacklist_match",
+            f"Host ({host}) matches Cyber Shield's curated phishing/scam threat blocklist.",
+            f"डोमेन ({host}) ज्ञात फिशिंग/स्कैम ब्लैकलिस्ट डेटाबेस से मेल खाता है।",
+            "high",
+        )
+
+    if host and has_ephemeral_domain_pattern(host) and tld not in SUSPICIOUS_TLDS:
+        add_indicator(
+            18,
+            "ephemeral_campaign_domain",
+            "Domain uses disposable campaign pattern common in newly registered scam sites.",
+            "डोमेन में हाल ही में बनाई गई अस्थायी स्कैम वेबसाइट जैसा पैटर्न मिला है।",
+            "medium",
         )
 
     if len(cleaned) > 90:

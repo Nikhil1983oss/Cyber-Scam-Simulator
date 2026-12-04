@@ -41,7 +41,7 @@ app.add_middleware(
         "http://localhost:4173",
         "http://127.0.0.1:4173",
     ],
-    allow_origin_regex=r"^(chrome-extension://.*|extension://.*)$",
+    allow_origin_regex=r"^(https://.*\.vercel\.app|chrome-extension://.*|extension://.*)$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -69,7 +69,7 @@ def health_check() -> dict[str, object]:
         "status": "online",
         "project": "Cyber Shield",
         "version": "2.0.0",
-        "ml_engine": "TF-IDF + LogisticRegression (EN/HI/Hinglish)",
+        "ml_engine": "TF-IDF VotingEnsemble (LogReg + LinearSVC + ComplementNB, EN/HI/Hinglish)",
         "team": "Team Alpha",
     }
 

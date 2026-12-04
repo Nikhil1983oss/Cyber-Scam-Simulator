@@ -1,0 +1,20 @@
+{
+  "model_type": "VotingEnsemble(LogReg + CalibratedLinearSVC + ComplementNB)",
+  "samples": 237,
+  "scam_samples": 124,
+  "safe_samples": 113,
+  "decision_threshold": 0.48,
+  "cv_5fold_accuracy": 0.9409,
+  "cv_5fold_precision": 0.9508,
+  "cv_5fold_recall": 0.9355,
+  "cv_5fold_f1": 0.9431,
+  "cv_5fold_roc_auc": 0.9791,
+  "cv_5fold_fpr": 0.0531,
+  "holdout_accuracy": 0.9167,
+  "holdout_precision": 0.8621,
+  "holdout_recall": 1.0,
+  "holdout_f1": 0.9259,
+  "holdout_roc_auc": 0.9635,
+  "holdout_fpr": 0.1739,
+  "model_path": "C:\\Users\\nikhi\\.gemini\\antigravity\\scratch\\cyber-scam-simulator\\backend\\app\\ml\\artifacts\\scam_model.pkl"
+}

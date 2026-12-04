@@ -20,7 +20,7 @@ API_BASE = "http://127.0.0.1:8000"
 
 REMOTE_APP_WINDOW_RE = re.compile(r"\b(anydesk|teamviewer|quicksupport|rustdesk)\b", re.IGNORECASE)
 SUSPICIOUS_WINDOW_RE = re.compile(
-    r"(\.xyz|\.top|\.click|kyc-update|digital arrest|online poker|poker sites|real money|casino|betting|welcome bonus|instant cash|jackpot|rummy|teen patti|aviator|1xbet)",
+    r"(\.xyz|\.top|\.click|\.online|\.icu|kyc-update|amaz0n|paypa1|digital arrest|online poker|poker sites|real money|casino|betting|welcome bonus|instant cash|jackpot|rummy|teen patti|aviator|1xbet)",
     re.IGNORECASE,
 )
 
@@ -50,9 +50,15 @@ def local_analyze(raw_text: str) -> dict:
     reasons: list[str] = []
 
     is_url = bool(re.match(r"^(https?://|www\.)\S+$", text, re.IGNORECASE))
-    if re.search(r"\.(xyz|top|click|tk|buzz)(\/|$|\?)", lower):
+    if re.search(r"\.(xyz|top|click|tk|buzz|online|site|icu)(\/|$|\?)", lower):
         score += 38
-        reasons.append("Suspicious domain extension (.xyz / .top / .click)")
+        reasons.append("Suspicious domain extension (.xyz / .top / .click / .online)")
+    if re.search(r"(amaz0n|paypa1|hdfcbankk|sbi-kyc-update|indiapost-track|wa-security-check|paytm-limit-boost)", lower):
+        score += 65
+        reasons.append("Typosquatting or known blacklisted phishing domain detected")
+    if re.search(r"[\w.-]+\.(?:apk|exe|zip|msi|bat|scr)(?:$|[?#\s])", lower):
+        score += 36
+        reasons.append("Potentially harmful downloadable file (.apk / .exe / .zip) detected")
     if lower.startswith("http://"):
         score += 20
         reasons.append("Unencrypted HTTP link")

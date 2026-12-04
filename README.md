@@ -2,10 +2,6 @@
 
 **Detect. Understand. Prevent.**  
 Built by **Team Alpha**:
-- Nikhil Kumar Sharma (`2501730349`)
-- Mayank Jaggi (`2501730351`)
-- Kartik Dalal (`2501730298`)
-- Yashveer Singh (`2501730499`)
 
 ## Key Features
 1. **Hybrid AI Scam & Static URL Detector** (`backend/app/services/`, `backend/app/ml/`):

@@ -77,10 +77,11 @@ RULE_GROUPS: list[dict[str, Any]] = [
         "points": 30,
         "severity": "high",
         "patterns": [
-            r"\b(?:anydesk|teamviewer|quicksupport|rustdesk|apk file|screen shar)\b",
+            r"\b(?:anydesk|teamviewer|quicksupport|rustdesk|screen shar)\b",
+            r"\b[\w.-]+\.(?:apk|exe|zip|msi|bat|scr)\b|\b(?:apk|exe|zip)\s+(?:file|download|installer|setup)\b",
         ],
-        "en": "Asks to install remote-access or unknown APK apps that hand over device control.",
-        "hi": "रिमोट-एक्सेस ऐप (AnyDesk/TeamViewer) या अनजान APK इंस्टॉल करने को कहा जा रहा है।",
+        "en": "Asks to install remote-access apps or harmful downloadable files (.apk, .exe, .zip).",
+        "hi": "रिमोट-एक्सेस ऐप (AnyDesk/TeamViewer) या संदिग्ध फ़ाइल (.apk/.exe/.zip) डाउनलोड करने को कहा जा रहा है।",
     },
     {
         "code": "job_lure",
