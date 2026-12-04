@@ -11,6 +11,7 @@ import unicodedata
 from urllib.parse import urlparse
 
 import joblib
+import sklearn
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import VotingClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -248,6 +249,7 @@ def train_and_save(dataset_path: Path = DATASET_PATH) -> dict[str, Any]:
 
     summary: dict[str, Any] = {
         "model_type": "VotingEnsemble(LogReg + CalibratedLinearSVC + ComplementNB)",
+        "sklearn_version": sklearn.__version__,
         "samples": len(texts),
         "scam_samples": sum(labels),
         "safe_samples": len(labels) - sum(labels),

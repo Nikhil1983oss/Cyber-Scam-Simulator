@@ -6,7 +6,10 @@
   "permissions": ["activeTab", "contextMenus", "storage"],
   "host_permissions": [
     "http://127.0.0.1:8000/*",
-    "http://localhost:8000/*"
+    "http://localhost:8000/*",
+    "https://*.onrender.com/*",
+    "https://*.up.railway.app/*",
+    "https://*.koyeb.app/*"
   ],
   "background": {
     "service_worker": "background.js"

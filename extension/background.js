@@ -1,4 +1,14 @@
-const API_BASE = 'http://127.0.0.1:8000'
+const DEFAULT_API_BASE = 'http://127.0.0.1:8000'
+
+async function getApiBase() {
+  try {
+    const stored = await chrome.storage.local.get({ apiBase: DEFAULT_API_BASE })
+    const raw = (stored.apiBase || DEFAULT_API_BASE).trim().replace(/\/+$/, '')
+    return /^https?:\/\//i.test(raw) ? raw : DEFAULT_API_BASE
+  } catch {
+    return DEFAULT_API_BASE
+  }
+}
 
 function localAssess({ url = '', text = '', links = [], images = [] }) {
   const linkBlob = (links || []).join(' ')
@@ -101,13 +111,14 @@ function localAssess({ url = '', text = '', links = [], images = [] }) {
 
 async function analyzeWithBackendOrLocal({ url = '', text = '', links = [], images = [] }) {
   const localResult = localAssess({ url, text, links, images })
+  const apiBase = await getApiBase()
 
   try {
     let urlResult = null
     let msgResult = null
 
     if (url && /^https?:\/\//i.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(url)) {
-      const res = await fetch(`${API_BASE}/api/detection/url`, {
+      const res = await fetch(`${apiBase}/api/detection/url`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
@@ -121,7 +132,7 @@ async function analyzeWithBackendOrLocal({ url = '', text = '', links = [], imag
       .trim()
 
     if (screenPayload.length >= 10) {
-      const res = await fetch(`${API_BASE}/api/detection/message`, {
+      const res = await fetch(`${apiBase}/api/detection/message`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: screenPayload.slice(0, 2000), channel: 'browser_live' }),
@@ -150,6 +161,7 @@ async function analyzeWithBackendOrLocal({ url = '', text = '', links = [], imag
         dos: (primary?.dos || []).map((d) => d.en),
         donts: (primary?.donts || []).map((d) => d.en),
         source: 'cyber_shield_ai',
+        apiBase,
       }
     }
   } catch {

@@ -1,5 +1,6 @@
 {
   "model_type": "VotingEnsemble(LogReg + CalibratedLinearSVC + ComplementNB)",
+  "sklearn_version": "1.9.1",
   "samples": 237,
   "scam_samples": 124,
   "safe_samples": 113,

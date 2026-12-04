@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import io
+import os
 from pathlib import Path
 import zipfile
 
@@ -33,6 +34,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_EXTRA_ORIGINS = [
+    o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -40,6 +45,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://localhost:4173",
         "http://127.0.0.1:4173",
+        *_EXTRA_ORIGINS,
     ],
     allow_origin_regex=r"^(https://.*\.vercel\.app|chrome-extension://.*|extension://.*)$",
     allow_credentials=True,

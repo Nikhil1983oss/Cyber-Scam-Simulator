@@ -49,6 +49,14 @@
         <textarea id="manualInput" rows="3" placeholder="Paste message or link to verify..."></textarea>
         <button id="manualScanBtn" class="btn-primary">Check Fraud or Safe</button>
       </section>
+
+      <section class="card">
+        <div class="label">AI Backend URL (Local or Cloud)</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="apiBaseInput" type="url" placeholder="http://127.0.0.1:8000" style="flex:1;background:#020617;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:6px 8px;font-size:11px;min-width:0;" />
+          <button id="saveApiBtn" class="btn-secondary" style="width:auto;padding:6px 10px;font-size:11px;margin:0;">Save</button>
+        </div>
+      </section>
     </div>
     <script src="popup.js"></script>
   </body>

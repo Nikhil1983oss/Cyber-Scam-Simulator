@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ctypes
 import json
+import os
 import re
 import threading
 import tkinter as tk
@@ -16,7 +17,7 @@ from tkinter import ttk
 import urllib.error
 import urllib.request
 
-API_BASE = "http://127.0.0.1:8000"
+API_BASE = os.environ.get("CYBER_SHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 REMOTE_APP_WINDOW_RE = re.compile(r"\b(anydesk|teamviewer|quicksupport|rustdesk)\b", re.IGNORECASE)
 SUSPICIOUS_WINDOW_RE = re.compile(

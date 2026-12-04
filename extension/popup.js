@@ -9,6 +9,8 @@ const dontsList = document.getElementById('dontsList')
 const copyReplyBtn = document.getElementById('copyReplyBtn')
 const manualInput = document.getElementById('manualInput')
 const manualScanBtn = document.getElementById('manualScanBtn')
+const apiBaseInput = document.getElementById('apiBaseInput')
+const saveApiBtn = document.getElementById('saveApiBtn')
 
 function renderList(el, items) {
   el.innerHTML = ''
@@ -34,7 +36,7 @@ function renderResult(res) {
 
   sourceNote.textContent =
     res.source === 'cyber_shield_ai'
-      ? 'Analyzed by Cyber Shield AI Backend (127.0.0.1:8000)'
+      ? `Analyzed by Cyber Shield AI (${(res.apiBase || 'http://127.0.0.1:8000').replace(/^https?:\/\//, '')})`
       : 'Analyzed by Built-in Local Guard'
 
   renderList(reasonsList, res.reasons)
@@ -108,5 +110,24 @@ manualScanBtn.addEventListener('click', () => {
   )
 })
 
+async function initApiSetting() {
+  const stored = await chrome.storage.local.get({ apiBase: 'http://127.0.0.1:8000' })
+  if (apiBaseInput) apiBaseInput.value = stored.apiBase || 'http://127.0.0.1:8000'
+}
+
+if (saveApiBtn && apiBaseInput) {
+  saveApiBtn.addEventListener('click', async () => {
+    const val = apiBaseInput.value.trim().replace(/\/+$/, '') || 'http://127.0.0.1:8000'
+    if (!/^https?:\/\//i.test(val)) return
+    await chrome.storage.local.set({ apiBase: val })
+    saveApiBtn.textContent = 'Saved ✓'
+    setTimeout(() => {
+      saveApiBtn.textContent = 'Save'
+    }, 1500)
+    scanActiveTab()
+  })
+}
+
 initGuardToggle()
+initApiSetting()
 scanActiveTab()

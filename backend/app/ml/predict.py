@@ -7,23 +7,37 @@ import json
 from typing import Any
 
 import joblib
+import sklearn
 
 from app.ml.train_model import METRICS_PATH, MODEL_PATH, VECTORIZER_PATH, normalize_text, train_and_save
 
 
 @lru_cache(maxsize=1)
 def _load_artifacts() -> tuple[Any, Any, float]:
-    if not MODEL_PATH.exists() or not VECTORIZER_PATH.exists():
-        train_and_save()
-    model = joblib.load(MODEL_PATH)
-    vectorizer = joblib.load(VECTORIZER_PATH)
-    threshold = 0.55
+    needs_train = not MODEL_PATH.exists() or not VECTORIZER_PATH.exists()
+    threshold = 0.48
     if METRICS_PATH.exists():
         try:
             meta = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-            threshold = float(meta.get("decision_threshold", 0.55))
+            threshold = float(meta.get("decision_threshold", 0.48))
+            trained_ver = meta.get("sklearn_version")
+            if trained_ver and trained_ver != sklearn.__version__:
+                needs_train = True
         except Exception:
-            threshold = 0.55
+            needs_train = True
+
+    if needs_train:
+        meta = train_and_save()
+        threshold = float(meta.get("decision_threshold", threshold))
+
+    try:
+        model = joblib.load(MODEL_PATH)
+        vectorizer = joblib.load(VECTORIZER_PATH)
+    except Exception:
+        meta = train_and_save()
+        threshold = float(meta.get("decision_threshold", threshold))
+        model = joblib.load(MODEL_PATH)
+        vectorizer = joblib.load(VECTORIZER_PATH)
     return model, vectorizer, threshold
 
 
